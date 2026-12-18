@@ -1,0 +1,11 @@
+CREATE TABLE "app_settings" ("key" TEXT NOT NULL, "value" TEXT NOT NULL, "updated_at" INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)), PRIMARY KEY ("key"));
+CREATE TABLE "attendance_records" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "user_id" INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE, "profile_id" INTEGER NOT NULL REFERENCES profiles (id) ON DELETE CASCADE, "card_id" INTEGER NOT NULL REFERENCES nfc_cards (id) ON DELETE CASCADE, "check_in_time" INTEGER NOT NULL, "date_only" TEXT NOT NULL, "is_manual_entry" INTEGER NOT NULL DEFAULT 0 CHECK ("is_manual_entry" IN (0, 1)), UNIQUE ("user_id", "date_only", "profile_id"));
+CREATE TABLE "nfc_cards" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "uid" TEXT NOT NULL UNIQUE, "user_id" INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE, "is_active" INTEGER NOT NULL DEFAULT 1 CHECK ("is_active" IN (0, 1)), "created_at" INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)));
+CREATE TABLE "profiles" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "name" TEXT NOT NULL, "is_active" INTEGER NOT NULL DEFAULT 1 CHECK ("is_active" IN (0, 1)), "created_at" INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)));
+CREATE TABLE "users" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "profile_id" INTEGER NOT NULL REFERENCES profiles (id) ON DELETE CASCADE, "full_name" TEXT NOT NULL, "age_group" TEXT NOT NULL, "sport" TEXT NOT NULL, "is_active" INTEGER NOT NULL DEFAULT 1 CHECK ("is_active" IN (0, 1)), "created_at" INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)));
+CREATE INDEX idx_attendance_date_only ON attendance_records (date_only);
+CREATE INDEX idx_attendance_profile_date ON attendance_records (profile_id, date_only);
+CREATE INDEX idx_nfc_cards_user ON nfc_cards (user_id, is_active);
+CREATE INDEX idx_profiles_active_name ON profiles (is_active, name);
+CREATE INDEX idx_users_active_name ON users (is_active, full_name);
+CREATE INDEX idx_users_profile_active_name ON users (profile_id, is_active, full_name);

@@ -1,0 +1,111 @@
+{
+  "application_id": "nfc_attendance",
+  "version": 1,
+  "schema_version": 2,
+  "created_at": "2025-10-07T08:00:00.000",
+  "checksum": "f13226ded12b7a0dce3f4884c83c7f397b0f6afb58e7a6a37ecb3703d9411998",
+  "tables": {
+    "profiles": [
+      {
+        "id": 1,
+        "name": "پروفایل اصلی",
+        "is_active": true,
+        "created_at": "2025-09-01T10:00:00.000"
+      },
+      {
+        "id": 2,
+        "name": "پایگاه نمونه",
+        "is_active": true,
+        "created_at": "2025-09-02T10:00:00.000"
+      }
+    ],
+    "users": [
+      {
+        "id": 3,
+        "profile_id": 1,
+        "full_name": "ورزشکار نمونه یک",
+        "age_group": "زیر ۱۲ سال",
+        "sport": "فوتبال",
+        "is_active": true,
+        "created_at": "2025-10-01T09:00:00.000"
+      },
+      {
+        "id": 4,
+        "profile_id": 2,
+        "full_name": "ورزشکار نمونه دو",
+        "age_group": "زیر ۱۴ سال",
+        "sport": "فوتبال",
+        "is_active": false,
+        "created_at": "2025-10-01T09:00:00.000"
+      }
+    ],
+    "nfc_cards": [
+      {
+        "id": 5,
+        "uid": "0A1B2C3D",
+        "user_id": 3,
+        "is_active": true,
+        "created_at": "2025-10-01T09:01:00.000"
+      },
+      {
+        "id": 6,
+        "uid": "0A1B2C3E",
+        "user_id": 4,
+        "is_active": false,
+        "created_at": "2025-10-01T09:02:00.000"
+      }
+    ],
+    "attendance_records": [
+      {
+        "id": 7,
+        "user_id": 3,
+        "profile_id": 1,
+        "card_id": 5,
+        "check_in_time": "2025-10-04T17:05:00.000",
+        "date_only": "2025-10-04",
+        "is_manual_entry": false
+      },
+      {
+        "id": 8,
+        "user_id": 4,
+        "profile_id": 2,
+        "card_id": 6,
+        "check_in_time": "2025-10-06T17:10:00.000",
+        "date_only": "2025-10-06",
+        "is_manual_entry": true
+      }
+    ],
+    "app_settings": [
+      {
+        "key": "active_profile_id",
+        "value": "1",
+        "updated_at": "2025-10-01T09:00:00.000"
+      },
+      {
+        "key": "device_id",
+        "value": "OLD-DEVICE",
+        "updated_at": "2025-10-01T09:00:00.000"
+      },
+      {
+        "key": "license_expiry_date",
+        "value": "2026-01-01",
+        "updated_at": "2025-10-01T09:00:00.000"
+      },
+      {
+        "key": "license_key",
+        "value": "OLD-LICENSE",
+        "updated_at": "2025-10-01T09:00:00.000"
+      },
+      {
+        "key": "monthly_total_sessions",
+        "value": "12",
+        "updated_at": "2025-10-01T09:00:00.000"
+      },
+      {
+        "key": "organization_name",
+        "value": "سازمان نمونه",
+        "updated_at": "2025-10-01T09:00:00.000"
+      }
+    ]
+  }
+}
