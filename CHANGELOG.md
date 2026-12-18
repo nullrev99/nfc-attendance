@@ -29,6 +29,7 @@ Initial public source release.
 - **Stress and performance coverage:** 10,000 consecutive taps across 2,500 members, 1,000 mixed taps and a 1,000-tap burst through the full NFC path, 1,000 cards on the scanner screen, and file-backed SQLite performance guards for 500 members / 50,000 records.
 - **Open-source infrastructure:** GNU AGPL-3.0-or-later license, third-party notices (`NOTICE`, `assets/fonts/OFL.txt`), GitHub Actions CI on Linux, signed Android release workflow, Dependabot, issue templates, and pull request template.
 - **Documentation:** English README plus Persian (`README.fa.md`), architecture, testing, attendance rules, Excel template map, security notes, Persian user guide, Persian release build guide, Persian test report, changelog, contributing guide, security policy, and code of conduct.
+- **Launch and governance package:** [`ROADMAP.md`](ROADMAP.md), English and Persian privacy policies (`PRIVACY.md`, `docs/PRIVACY_FA.md`), `docs/PUBLISHING.md` (GitHub settings, signed release, adoption plan, and OSS program checklist), and a 1280×640 social preview (`docs/social_preview.png`). The release workflow now writes SHA-256 checksums and creates a draft GitHub release for version tags.
 
 ### Changed
 

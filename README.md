@@ -16,6 +16,8 @@
 
 Screenshots are rendered from the real widgets with the bundled Vazirmatn font and synthetic data. Regenerate them with `flutter test tool/screenshots/screens_test.dart --update-goldens`.
 
+> **Project status:** `1.0.0` source release, actively maintained. Signed Android releases are published on the repository's Releases page once signing secrets and a version tag are configured; see [`docs/PUBLISHING.md`](docs/PUBLISHING.md) and [`ROADMAP.md`](ROADMAP.md).
+
 ## Why NFC Attendance
 
 - **Works completely offline.** No internet permission, no telemetry, no remote accounts. Data leaves the device only when you choose to share an export or a backup.
@@ -102,6 +104,14 @@ flutter test --no-pub test/features/reports/excel_export_service_test.dart
 flutter test tool/screenshots/screens_test.dart --update-goldens
 ```
 
+## Releases
+
+- **Source:** every commit on `main` passes analysis and the 237-test suite in CI.
+- **Android builds:** signed split APKs and the AAB are produced by `.github/workflows/android_release.yml` after the maintainer adds the four signing secrets and pushes a `v*` tag. The workflow uploads checksummed artifacts and opens a draft GitHub release for review.
+- **No signing secrets are stored in the repository.** Until a signed release is published, follow [`docs/RELEASE_BUILD_FA.md`](docs/RELEASE_BUILD_FA.md) to build locally.
+
+See [`docs/PUBLISHING.md`](docs/PUBLISHING.md) for the full release and launch checklist.
+
 ## Testing
 
 - **237 tests pass** and `flutter analyze --no-pub` reports no issues (Flutter 3.50.1, Dart 3.14, Windows).
@@ -179,6 +189,10 @@ The offline license gate is part of the application:
 | [`docs/ATTENDANCE_RULES.md`](docs/ATTENDANCE_RULES.md) | English | Authoritative attendance and reporting rules |
 | [`docs/EXCEL_TEMPLATE_MAP.md`](docs/EXCEL_TEMPLATE_MAP.md) | English | Template layout, filled/blank modes, deviations |
 | [`docs/SECURITY_NOTES.md`](docs/SECURITY_NOTES.md) | English | Threat model, sensitive data handling, residual risks |
+| [`ROADMAP.md`](ROADMAP.md) | English | Near-term and later plans, non-goals, how to help |
+| [`PRIVACY.md`](PRIVACY.md) | English | Privacy policy (offline data handling) |
+| [`docs/PRIVACY_FA.md`](docs/PRIVACY_FA.md) | فارسی | سیاست حریم خصوصی فارسی |
+| [`docs/PUBLISHING.md`](docs/PUBLISHING.md) | English | GitHub publishing, release, adoption, and OSS program checklist |
 | [`CHANGELOG.md`](CHANGELOG.md) | English | Release history |
 | [`NOTICE`](NOTICE) | English | Copyright and third-party notices |
 

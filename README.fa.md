@@ -20,6 +20,8 @@
 
 تصاویر از ویجت‌های واقعی برنامه با فونت وزیرمتن و داده‌ی ساختگی ساخته شده‌اند و با `flutter test tool/screenshots/screens_test.dart --update-goldens` بازتولید می‌شوند.
 
+> **وضعیت پروژه:** نسخه‌ی منبع `۱٫۰٫۰`، در حال نگهداری فعال. نسخه‌های امضاشده‌ی اندروید پس از تنظیم Secretهای امضا و ساخت تگ نسخه در صفحه‌ی Releases منتشر می‌شوند؛ راهنمای کامل در [`docs/PUBLISHING.md`](docs/PUBLISHING.md) و [`ROADMAP.md`](ROADMAP.md).
+
 ## چرا این پروژه؟
 
 - **کاملاً آفلاین:** بدون مجوز اینترنت، بدون تلمتری و بدون حساب کاربری راه دور. داده فقط زمانی از گوشی خارج می‌شود که خودتان فایلی را به اشتراک بگذارید.
@@ -106,6 +108,14 @@ flutter test --no-pub test/features/reports/excel_export_service_test.dart
 flutter test tool/screenshots/screens_test.dart --update-goldens
 ```
 
+## انتشارها
+
+- **منبع:** هر کامیت روی `main` در CI تحلیل و هر ۲۳۷ آزمون را پاس می‌کند.
+- **ساخت اندروید:** APKهای تفکیک‌شده و AAB امضاشده با `.github/workflows/android_release.yml` پس از افزودن چهار Secret امضا و push تگ `v*` ساخته می‌شوند. گردش کار فایل‌های همراه با SHA-256 را بارگذاری می‌کند و یک GitHub Release پیش‌نویس برای بازبینی می‌سازد.
+- **هیچ Secret امضایی در مخزن نیست.** تا انتشار نسخه‌ی امضاشده، طبق [`docs/RELEASE_BUILD_FA.md`](docs/RELEASE_BUILD_FA.md) به‌صورت محلی بسازید.
+
+راهنمای کامل انتشار و راه‌اندازی: [`docs/PUBLISHING.md`](docs/PUBLISHING.md).
+
 ## آزمون‌ها
 
 - **۲۳۷ آزمون سبز** و `flutter analyze --no-pub` بدون هیچ مورد (Flutter 3.50.1، Dart 3.14، ویندوز).
@@ -181,6 +191,10 @@ flutter test tool/screenshots/screens_test.dart --update-goldens
 | [`docs/ATTENDANCE_RULES.md`](docs/ATTENDANCE_RULES.md) | English | قواعد مرجع حضور و گزارش |
 | [`docs/EXCEL_TEMPLATE_MAP.md`](docs/EXCEL_TEMPLATE_MAP.md) | English | نقشه‌ی قالب، دو حالت خروجی و انحراف‌ها |
 | [`docs/SECURITY_NOTES.md`](docs/SECURITY_NOTES.md) | English | مدل تهدید، داده‌های حساس و ریسک‌های باقی‌مانده |
+| [`ROADMAP.md`](ROADMAP.md) | English | نقشه‌ی راه، اهداف کوتاه‌مدت و بلندمدت و کارهای نامطلوب |
+| [`PRIVACY.md`](PRIVACY.md) | English | سیاست حریم خصوصی |
+| [`docs/PRIVACY_FA.md`](docs/PRIVACY_FA.md) | فارسی | سیاست حریم خصوصی فارسی |
+| [`docs/PUBLISHING.md`](docs/PUBLISHING.md) | English | چک‌لیست انتشار در GitHub، نسخه‌دهی، جذب کاربر و برنامه‌ی OSS OpenAI |
 | [`CHANGELOG.md`](CHANGELOG.md) | English | تاریخچه‌ی نسخه‌ها |
 | [`NOTICE`](NOTICE) | English | حق نشر و اعلان‌های شخص ثالث |
 

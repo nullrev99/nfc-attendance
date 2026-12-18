@@ -150,7 +150,7 @@ This renders the dashboard, scanner, members list, and reports screens at 1080×
 4. `flutter analyze --no-pub`.
 5. `flutter test --no-pub --reporter compact --timeout 180s`.
 
-`.github/workflows/android_release.yml` runs on version tags (`v*`) and manual dispatch. It runs analysis and tests, requires four repository secrets for release signing (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`), writes `android/key.properties` on the runner, builds split APKs and an AAB, and uploads them as workflow artifacts. It never falls back to debug signing in CI. See [RELEASE_BUILD_FA.md](RELEASE_BUILD_FA.md).
+`.github/workflows/android_release.yml` runs on version tags (`v*`) and manual dispatch. It runs analysis and tests, requires four repository secrets for release signing (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`), writes `android/key.properties` on the runner, builds split APKs and an AAB, generates `SHA256SUMS.txt`, uploads them as workflow artifacts, and creates a draft GitHub release for `v*` tags. It never falls back to debug signing in CI. See [RELEASE_BUILD_FA.md](RELEASE_BUILD_FA.md) and [PUBLISHING.md](PUBLISHING.md).
 
 ## 8. Manual verification checklist
 
